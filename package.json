@@ -1,0 +1,12 @@
+{
+  "name": "it-support-system",
+  "version": "1.0.0",
+  "description": "IT Support Booking System",
+  "main": "index.html",
+  "scripts": {
+    "start": "serve ."
+  },
+  "keywords": ["it-support", "booking", "scheduling"],
+  "author": "Your Name",
+  "license": "MIT"
+}

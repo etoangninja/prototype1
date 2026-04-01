@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "name": "it-support-system",
+  "builds": [
+    {
+      "src": "*.html",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "*.css",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "*.js",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/login",
+      "dest": "/login.html"
+    },
+    {
+      "src": "/dashboard",
+      "dest": "/customer-dashboard.html"
+    },
+    {
+      "src": "/admin",
+      "dest": "/admin-dashboard.html"
+    }
+  ]
+}

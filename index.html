@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Support System</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .splash-container {
+            text-align: center;
+            background: white;
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: fadeIn 0.5s ease;
+            max-width: 500px;
+            margin: 20px;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .logo h1 {
+            color: #667eea;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .logo p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .btn-redirect {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            transition: transform 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn-redirect:hover {
+            transform: translateY(-2px);
+        }
+        
+        .error-message {
+            color: #dc3545;
+            margin-top: 20px;
+            padding: 10px;
+            background: #f8d7da;
+            border-radius: 8px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="splash-container">
+        <div class="logo">
+            <h1>🔧 IT Support System</h1>
+            <p>Online Booking & Scheduling</p>
+        </div>
+        <div class="spinner"></div>
+        <p style="color: #666;">Loading system...</p>
+        <button class="btn-redirect" onclick="goToLogin()">Enter System</button>
+        <div id="errorMessage" class="error-message"></div>
+    </div>
+    
+    <script>
+        function goToLogin() {
+            window.location.href = 'login.html';
+        }
+        
+        // Auto redirect after 2 seconds
+        setTimeout(() => {
+            // Check if login.html exists
+            fetch('login.html')
+                .then(response => {
+                    if (response.ok) {
+                        window.location.href = 'login.html';
+                    } else {
+                        document.getElementById('errorMessage').innerHTML = 
+                            'Login page not found. Please check if all files are uploaded correctly.';
+                        document.getElementById('errorMessage').style.display = 'block';
+                        document.querySelector('.spinner').style.display = 'none';
+                    }
+                })
+                .catch(() => {
+                    document.getElementById('errorMessage').innerHTML = 
+                        'Error loading files. Please make sure you have uploaded all files.';
+                    document.getElementById('errorMessage').style.display = 'block';
+                    document.querySelector('.spinner').style.display = 'none';
+                });
+        }, 2000);
+    </script>
+</body>
+</html>

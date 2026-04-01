@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Support System - Customer Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2>🔧 IT Support</h2>
+                <p>Customer Portal</p>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="booking">
+                    <i class="fas fa-calendar-plus"></i>
+                    <span>Book Service</span>
+                </a>
+                <a href="#" class="nav-item" data-page="appointments">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>My Appointments</span>
+                </a>
+                <a href="#" class="nav-item" data-page="history">
+                    <i class="fas fa-history"></i>
+                    <span>Booking History</span>
+                </a>
+                <a href="#" class="nav-item" data-page="profile">
+                    <i class="fas fa-user"></i>
+                    <span>My Profile</span>
+                </a>
+                <a href="login.html" class="nav-item logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="top-header">
+                <div class="welcome-message">
+                    <h2>Welcome, <span id="customerName">Customer</span>!</h2>
+                    <p>Book IT support services for your computer, network, or software issues</p>
+                </div>
+                <div class="user-info">
+                    <i class="fas fa-bell"></i>
+                    <div class="user-badge customer-badge">Customer</div>
+                    <img src="https://via.placeholder.com/40" alt="Customer" class="avatar">
+                </div>
+            </div>
+            
+            <!-- Dashboard Page -->
+            <div id="dashboardPage" class="page active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-calendar-check"></i>
+                        <div class="stat-info">
+                            <h3 id="totalBookings">0</h3>
+                            <p>Total Bookings</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-spinner"></i>
+                        <div class="stat-info">
+                            <h3 id="pendingBookings">0</h3>
+                            <p>Pending Requests</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-check-circle"></i>
+                        <div class="stat-info">
+                            <h3 id="completedBookings">0</h3>
+                            <p>Completed Services</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-tools"></i>
+                        <div class="stat-info">
+                            <h3 id="availableServices">6</h3>
+                            <p>Services Available</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="upcoming-appointments">
+                    <h3>📅 Upcoming Appointments</h3>
+                    <div id="upcomingList" class="appointments-list"></div>
+                </div>
+                
+                <div class="quick-booking">
+                    <h3>🚀 Quick Actions</h3>
+                    <div class="quick-actions">
+                        <button class="quick-action-btn" onclick="goToBooking()">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Book New Service</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="viewMyAppointments()">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>View Appointments</span>
+                        </button>
+                        <button class="quick-action-btn" onclick="contactSupport()">
+                            <i class="fas fa-headset"></i>
+                            <span>Contact Support</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Service Categories -->
+                <div class="service-categories">
+                    <h3>🛠️ Our Services</h3>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <i class="fas fa-laptop-code"></i>
+                            <h4>Hardware Repair</h4>
+                            <p>Computer, laptop, printer repairs</p>
+                            <small>Starting at ₱500</small>
+                        </div>
+                        <div class="service-card">
+                            <i class="fas fa-download"></i>
+                            <h4>Software Installation</h4>
+                            <p>OS, applications, updates</p>
+                            <small>Starting at ₱300</small>
+                        </div>
+                        <div class="service-card">
+                            <i class="fas fa-wifi"></i>
+                            <h4>Network Setup</h4>
+                            <p>WiFi, LAN, internet issues</p>
+                            <small>Starting at ₱800</small>
+                        </div>
+                        <div class="service-card">
+                            <i class="fas fa-shield-virus"></i>
+                            <h4>Virus Removal</h4>
+                            <p>Malware, antivirus setup</p>
+                            <small>Starting at ₱400</small>
+                        </div>
+                        <div class="service-card">
+                            <i class="fas fa-microchip"></i>
+                            <h4>Preventive Maintenance</h4>
+                            <p>Cleaning, optimization</p>
+                            <small>Starting at ₱600</small>
+                        </div>
+                        <div class="service-card">
+                            <i class="fas fa-database"></i>
+                            <h4>Data Recovery</h4>
+                            <p>Lost files, backup</p>
+                            <small>Starting at ₱1000</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Booking Page -->
+            <div id="bookingPage" class="page">
+                <h2>📝 Book IT Service</h2>
+                <div class="booking-form-container">
+                    <form id="bookingForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Service Type *</label>
+                                <select id="serviceType" required>
+                                    <option value="">Select a service</option>
+                                    <option value="hardware">💻 Hardware Repair</option>
+                                    <option value="software">📀 Software Installation</option>
+                                    <option value="network">🌐 Network Setup</option>
+                                    <option value="virus">🛡️ Virus/Malware Removal</option>
+                                    <option value="maintenance">🔧 Preventive Maintenance</option>
+                                    <option value="data">💾 Data Recovery</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Priority Level *</label>
+                                <select id="priority" required>
+                                    <option value="low">🟢 Low - Within 3 days</option>
+                                    <option value="medium">🟡 Medium - Within 2 days</option>
+                                    <option value="high">🟠 High - Within 24 hours</option>
+                                    <option value="urgent">🔴 Urgent - Within 4 hours (+₱500)</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Preferred Date *</label>
+                                <input type="date" id="preferredDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Preferred Time *</label>
+                                <select id="preferredTime" required>
+                                    <option value="">Select time slot</option>
+                                    <option value="08:00">8:00 AM - 10:00 AM</option>
+                                    <option value="10:00">10:00 AM - 12:00 PM</option>
+                                    <option value="13:00">1:00 PM - 3:00 PM</option>
+                                    <option value="15:00">3:00 PM - 5:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Issue Description *</label>
+                            <textarea id="description" rows="4" placeholder="Please describe your issue in detail. Include error messages if any..." required></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Location/Address *</label>
+                                <input type="text" id="location" placeholder="Building, floor, room number, or complete address" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Contact Number</label>
+                                <input type="tel" id="contactNumber" placeholder="Your contact number">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Additional Notes (Optional)</label>
+                            <textarea id="notes" rows="2" placeholder="Any special instructions or additional information..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-primary">Submit Booking Request</button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Appointments Page -->
+            <div id="appointmentsPage" class="page">
+                <h2>📋 My Appointments</h2>
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="pending">Pending</button>
+                    <button class="filter-btn" data-filter="confirmed">Confirmed</button>
+                    <button class="filter-btn" data-filter="in-progress">In Progress</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+                <div id="appointmentsList" class="appointments-list"></div>
+            </div>
+            
+            <!-- History Page -->
+            <div id="historyPage" class="page">
+                <h2>📜 Booking History</h2>
+                <div id="historyList" class="appointments-list"></div>
+            </div>
+            
+            <!-- Profile Page -->
+            <div id="profilePage" class="page">
+                <h2>👤 My Profile</h2>
+                <div class="profile-container">
+                    <div class="profile-info">
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label>Full Name *</label>
+                                <input type="text" id="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email Address *</label>
+                                <input type="email" id="profileEmail" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Contact Number</label>
+                                <input type="tel" id="phone" placeholder="e.g., 09123456789">
+                            </div>
+                            <div class="form-group">
+                                <label>Company/Organization (Optional)</label>
+                                <input type="text" id="company" placeholder="Your company or organization name">
+                            </div>
+                            <div class="form-group">
+                                <label>Default Location</label>
+                                <input type="text" id="defaultLocation" placeholder="Your default service address">
+                            </div>
+                            <button type="submit" class="btn-primary">Update Profile</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
